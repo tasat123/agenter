@@ -1,0 +1,191 @@
+PROMPT PARA REPLIT AI — “LET’S TRAVEL”
+
+Quiero que construyas una web app de turismo llamada Let’s Travel, basada en este layout (tengo un Figma con pantallas: Home, PlaceDetail, Chat, Chat Voice, Calendar, User). El estilo es minimalista, con barra inferior tipo tabs, header “Let’s Travel”, y acentos en color coral.
+
+Objetivo
+
+Una guía turística con IA que:
+
+Genere un tour personalizado según gustos, días y presupuesto del usuario.
+
+Muestre el recorrido en un mapa (Google Maps o Mapbox) con paradas (markers numerados, polilínea).
+
+Explique cada parada (texto + audio) y permita chat con el agente de IA.
+
+Soporte voz (micrófono: hablar y escuchar).
+
+Tenga Calendario con el itinerario por día.
+
+Tenga Pantalla de Usuario para configurar preferencias.
+
+Ya tengo un agente de voz en ElevenLabs que funciona:
+agent_id=agent_4401k2f8e8xyfja8t7ezweevx5dq
+Link de referencia: https://elevenlabs.io/app/talk-to?agent_id=agent_4401k2f8e8xyfja8t7ezweevx5dq
+
+Requerimientos técnicos
+
+Stack: React + Next.js (App Router) + TypeScript + Tailwind.
+
+Mapa: Google Maps JS API (o Mapbox si es más simple).
+
+Estado: Zustand o Context.
+
+UI: componentes accesibles, responsive (mobile-first).
+
+Build listo para deploy (scripts y .env.example).
+
+Onboarding (OBLIGATORIO)
+
+Al abrir la app, mostrar un wizard de 3–4 pasos para conocer al usuario:
+
+Gustos/intereses (arte, historia, comida, naturaleza, vida nocturna, compras).
+
+Fechas / cantidad de días.
+
+Presupuesto (bajo/medio/alto).
+
+Ritmo (relajado / equilibrado / intenso) y preferencia de caminar.
+
+Guardar esas preferencias y generar un itinerario base.
+
+Páginas & funcionalidades
+
+HomePage
+
+Mapa a mitad o full-height con los markers del tour actual.
+
+Lista de paradas (cards) con orden, título, mini descripción y botón “Ver detalle”.
+
+Botón “Generar tour” (regenera con los gustos / fechas).
+
+PlaceDetailPage
+
+Foto principal, descripción extensa, horarios, tips.
+
+Botones: “Navegar en Maps”, “Escuchar explicación”, “Agregar/Quitar del tour”.
+
+ChatPage
+
+Chat UI (burbujas).
+
+Input de texto y botón micrófono.
+
+Vincular el chat con el mapa: cuando la IA mencione una parada, resaltar el marker.
+
+ChatPage – Voice
+
+Botón circular para iniciar/detener conversación por voz con ElevenLabs.
+
+Mostrar “Conectado / No conectado”.
+
+CalendarPage
+
+Calendario mensual/semanal con itinerario por día (lista de paradas con horarios estimados).
+
+Drag & drop simple para reordenar paradas dentro del día (si es complejo, dejar botones ↑/↓).
+
+UserPage (Settings)
+
+Editar gustos, ritmo, presupuesto.
+
+Selector de idioma (ES/EN).
+
+Toggle de narración por voz ON/OFF.
+
+Integraciones
+Mapa
+
+Google Maps: cargar markers (lat, lng, título, orden) y dibujar polyline.
+
+Al hacer click en un marker o card, center/zoom y abrir tooltip.
+
+ElevenLabs (voz)
+
+Implementar conversación por voz con mi agent_id.
+
+Flujo recomendado:
+
+Front: botón mic → solicita mic permission y empieza stream.
+
+Backend: endpoint /api/convai/signed-url que haga proxy a ElevenLabs para obtener Signed WebSocket URL (usa mi ELEVENLABS_API_KEY).
+
+Front: conecta al WS y reproduce TTS entrante.
+
+Variables de entorno:
+
+ELEVENLABS_API_KEY=
+
+ELEVENLABS_AGENT_ID=agent_4401k2f8e8xyfja8t7ezweevx5dq
+
+(Si preferís simplificar, incluir también una opción “fallback” que abra el link del agente ElevenLabs en un iframe/modal con botón “Hablar con guía”).
+
+Generación de tours (IA “texto”)
+
+Crear un endpoint /api/itinerary/generate (mockeado si no hay LLM) que, dado gustos + días + ciudad (puede ser detectada por búsqueda o input), devuelva:
+
+type Stop = {
+  id: string;
+  title: string;
+  description: string;
+  lat: number;
+  lng: number;
+  day: number;   // Día del itinerario
+  order: number; // Orden en el día
+  durationMins: number;
+}
+type Itinerary = { city: string; days: number; stops: Stop[] }
+
+
+Pre-cargar ejemplos (Barcelona, París) para demo offline.
+
+Componentes clave
+
+MapView (props: stops[], activeStopId, onMarkerClick).
+
+StopsList (scrollable, resalta el activo).
+
+Chat (texto + mic).
+
+DayPlanner (lista por día).
+
+VoiceToggle (estado de conexión).
+
+OnboardingWizard.
+
+UX/UI
+
+Seguir el estilo de la imagen: header “Let’s Travel”, tabs inferiores (Home, Mapa/Chat, Calendar, User).
+
+Colores base: blanco + coral (#E46A5E aprox.).
+
+Diseño responsive; accesibilidad ARIA para botones y micrófono.
+
+Entregables
+
+Proyecto Next.js + Tailwind completo.
+
+Rutas: /, /place/[id], /chat, /calendar, /user, /api/convai/signed-url, /api/itinerary/generate.
+
+.env.example con claves.
+
+Datos de prueba (JSON) para 2 ciudades.
+
+README con pasos para:
+
+Obtener clave de Google Maps y setear NEXT_PUBLIC_GOOGLE_MAPS_API_KEY.
+
+Poner ELEVENLABS_API_KEY y ELEVENLABS_AGENT_ID.
+
+Cómo iniciar la conversación por voz y probar el chat.
+
+Criterios de aceptación
+
+Puedo completar el onboarding y ver un itinerario con paradas en el mapa.
+
+El chat me responde y puede resaltar paradas mencionadas.
+
+El botón de voz inicia y finaliza sesión; si no hay API key, muestra el fallback (iframe de ElevenLabs).
+
+Calendar muestra el plan diario; puedo mover paradas dentro del día (o reordenar con botones).
+
+User me deja editar preferencias y regenerar el tour.

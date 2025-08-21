@@ -1,0 +1,70 @@
+Continue building the Let’s Travel web app from the existing onboarding (already deployed here:
+https://226e5104-105a-472a-ab27-d9eeb9a6c2de-00-2qsvgnfsuhl7z.worf.replit.dev/onboarding). Do not rebuild onboarding.
+
+Design & theme
+
+Keep the app’s current visual identity (the gradient/brand colors you’re using for icons and borders) with white backgrounds.
+
+Bottom navigation bar (rounded container) with the same brand color for the bar + icons, white background under content.
+
+Use a clean, modern look; mobile‑first.
+
+1) ChatPage (text chat)
+
+Layout: header “Let’s Travel”, below that a chat list (message bubbles), and a fixed input bar.
+
+Input bar: placeholder “Search your favourite place!” and a mic icon button on the right (for future voice).
+
+Show example conversation items (e.g., next stop card like in the mock: picture + title “Próxima parada – La Sagrada Familia”).
+
+Add subtle elevation/shadow to the input container, rounded corners, and brand‑color outline/border (match current style).
+
+2) VoiceChatPage (voice conversation)
+
+Create a separate screen for voice mode.
+
+Centerpiece: a large circular voice visualizer that animates/reacts while speaking/listening (style like ChatGPT/“moving waveform”), but use our brand gradient/colors instead of default.
+
+Below/overlapping the circle, add a floating round mic/phone button (tappable to start/stop). Change state:
+
+Idle: outline in brand color, icon in brand color.
+
+Recording/connected: filled brand color, white icon, subtle pulsing animation.
+
+Add a small status text (“Listening… / Speaking… / Not connected”).
+
+Note: We already have an ElevenLabs agent (ID: agent_4401k2f8e8xyfja8t7ezweevx5dq). For now, mock the connection state and animation; leave a clear TODO hook to plug the signed WebSocket URL later.
+
+Bottom Navigation (persistent)
+
+Tabs (left→right): Home, Chat, Map, Calendar, User.
+
+Default route after onboarding: Chat.
+
+The bar uses brand color for the rounded container and icons; the page content area remains white.
+
+Routing & state
+
+Add routes/pages: /chat and /voice (or /chat/voice) and keep existing ones (/map, /calendar, /user).
+
+Global state to track: current conversation (array of messages), voice state (idle/listening/speaking), and selected stop (to sync with Map later).
+
+Deliverables
+
+Implement ChatPage and VoiceChatPage matching the attached mock (rounded input, mic button; large animated circle/waveform for voice).
+
+Implement BottomNav with icons and navigation.
+
+Provide minimal mock logic for voice states and sample chat messages.
+
+Keep styles consistent with our current color system (brand color for borders/icons, white background).
+
+Acceptance criteria
+
+After onboarding, I can navigate to Chat and Voice via the bottom bar.
+
+Chat shows bubbles and an input with a mic button.
+
+Voice screen shows a large animated circle/waveform that changes state when I tap the button (mocked).
+
+The bottom nav matches our brand colors; content background is white.
